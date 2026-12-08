@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Heating &amp; Air | Heating &amp; Cooling Done Right</title>
+<meta name="claude:search" content="A mobile-first demo homepage for a heating and air conditioning company called Family Heating & Air. It shows a promo bar, hero headline, service cards, scheduling and ZIP code sections, reviews and Book Now buttons. Navy and green home-services website template for an HVAC contractor.">
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --navy:#022a5c; --navy-2:#0b3a75; --green:#6ca34a; --green-d:#5a8c3c;
+    --bg:#f5f4f2; --ink:#0d2444; --text:#2c3e57; --line:#e3e1dd;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:#fff;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+  a{color:inherit;text-decoration:none}
+  .wrap{padding:0 24px;max-width:1100px;margin:0 auto}
+  h1,h2,h3{color:var(--ink);letter-spacing:-.02em;line-height:1.12}
+  .g{color:var(--green)}
+
+  /* promo bar */
+  .promo{background:var(--navy);color:#fff;font-weight:600;font-size:15px;padding:12px 16px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;width:100%;border:0;font-family:inherit}
+  .promo .plus{width:20px;height:20px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-size:16px;line-height:1;flex:none;transition:transform .2s}
+  .promo[aria-expanded=true] .plus{transform:rotate(45deg)}
+  .promo-panel{background:var(--navy);color:#dce6f2;font-size:13px;line-height:1.55;padding:0 24px;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s}
+  .promo-panel.open{max-height:400px;padding:4px 24px 20px}
+  .promo-panel strong{color:#fff;display:block;font-size:16px;margin-bottom:4px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+  .hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 24px;max-width:1100px;margin:0 auto}
+  .logo{display:flex;flex-direction:column;line-height:1}
+  .logo .mark{font-weight:900;font-size:22px;color:var(--navy);letter-spacing:.01em;position:relative;text-transform:uppercase}
+  .logo .mark .star{color:var(--green);font-size:12px;position:absolute;top:-9px;left:28px}
+  .logo .tag{font-size:8.5px;font-weight:800;color:var(--green);letter-spacing:.04em;margin-top:4px;text-transform:uppercase}
+  .zip{display:flex;align-items:center;gap:6px;color:var(--ink);font-weight:600;font-size:14px;background:none;border:0;font-family:inherit}
+  .burger{width:50px;height:46px;border:2px solid var(--green);border-radius:10px;background:#fff;display:grid;place-items:center;flex:none}
+  .burger span{display:block;width:22px;height:2px;background:var(--ink);box-shadow:0 7px 0 var(--ink);transform:translateY(-3.5px)}
+  .menu{display:none;border-top:1px solid var(--line);padding:8px 24px 20px}
+  .menu.open{display:block}
+  .menu a{display:block;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink);font-weight:600}
+
+  /* hero */
+  .hero{padding:72px 0 64px}
+  .hero h1{font-size:40px;font-weight:800}
+  .avatars{display:flex;margin-top:24px}
+  .avatars span{width:64px;height:64px;border-radius:50%;border:3px solid #fff;margin-left:-14px;display:grid;place-items:center;font-weight:700;color:#fff;font-size:20px}
+  .avatars span:first-child{margin-left:0;background:linear-gradient(135deg,#e6a57e,#b86b4b)}
+  .avatars span:nth-child(2){background:linear-gradient(135deg,#7c5b45,#3e2a1f)}
+  .avatars span:nth-child(3){background:#f1f1f1}
+  .stars{margin-top:12px;font-size:14px;color:var(--ink);font-weight:600}
+  .stars b{color:#f5b301;letter-spacing:2px}
+
+  /* rotating trust strip */
+  .trust{background:var(--bg);padding:44px 0 36px;text-align:center;overflow:hidden}
+  .rotator{height:44px;position:relative}
+  .rotator div{position:absolute;inset:0;font-size:22px;font-weight:700;color:var(--ink);opacity:0;transform:translateY(18px);transition:all .5s}
+  .rotator div.on{opacity:1;transform:none}
+  .quick{display:flex;justify-content:space-around;margin-top:28px}
+  .quick a{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--green-d);font-weight:600;font-size:16px}
+
+  /* photo/brand panel */
+  .feature{background:var(--navy);color:#fff}
+  .feature .photo{height:420px;background:
+      linear-gradient(180deg,rgba(2,42,92,0) 45%,var(--navy) 100%),
+      radial-gradient(circle at 75% 30%,#ffd56b 0 6%,transparent 7%),
+      linear-gradient(160deg,#cfe0f2 0%,#8fb2d8 40%,#3d6aa3 75%,#022a5c 100%);
+      position:relative;overflow:hidden}
+  .van{position:absolute;left:-30px;bottom:60px;width:115%;transform:rotate(-6deg)}
+  .feature .wrap{padding-top:8px;padding-bottom:56px}
+  .feature h2{color:#fff;font-size:32px;font-weight:700}
+  .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--green);color:var(--ink);font-weight:600;font-size:17px;border-radius:10px;padding:18px 40px;margin-top:32px;border:0;font-family:inherit;cursor:pointer;transition:background .2s}
+  .btn:hover{background:var(--green-d)}
+  .btn.block{display:flex;width:100%}
+  .btn.out{background:transparent;border:2px solid var(--green);color:var(--ink);font-size:15px;padding:15px}
+
+  /* services */
+  .services{background:var(--bg);padding:64px 0}
+  .services h2{font-size:30px;font-weight:700;margin-bottom:40px}
+  .svc{padding:28px 0;border-top:1px solid var(--line)}
+  .svc .ic{width:48px;height:48px;border-radius:12px;background:#fff;display:grid;place-items:center;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .svc h3{font-size:20px;font-weight:700;margin-bottom:10px}
+  .svc p{font-size:16px;line-height:1.65}
+  .svc .btn.out{margin-top:20px}
+
+  /* schedule */
+  .sched{padding:64px 0}
+  .sched h2{font-size:30px;font-weight:700;margin-bottom:16px}
+  .sched p{font-size:16px;line-height:1.65}
+
+  /* find a pro */
+  .find{background:var(--bg);padding:64px 0}
+  .find h2{font-size:30px;font-weight:700;margin-bottom:14px}
+  .find p{line-height:1.6}
+  .zipform{display:flex;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px;margin-top:22px}
+  .zipform input{flex:1;border:0;outline:0;font-size:16px;padding:10px 12px;font-family:inherit;min-width:0}
+  .zipform button{width:48px;border:0;border-radius:8px;background:var(--green);display:grid;place-items:center;cursor:pointer}
+  .zipmsg{margin-top:12px;font-weight:600;color:var(--green-d);min-height:22px}
+  .map{margin-top:16px;height:220px;border-radius:16px;background:
+     repeating-linear-gradient(0deg,transparent 0 38px,#dcdad6 38px 40px),
+     repeating-linear-gradient(90deg,transparent 0 38px,#dcdad6 38px 40px),#e9e7e3;position:relative}
+  .map i{position:absolute;width:18px;height:18px;border-radius:50% 50% 50% 0;background:var(--green);transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .link{display:inline-block;margin-top:18px;font-weight:600;color:var(--ink);border-bottom:2px solid var(--green);padding-bottom:3px}
+
+  /* standard accordion */
+  .standard{padding:64px 0}
+  .standard h2{font-size:30px;font-weight:700;text-align:center;margin-bottom:28px}
+  .acc{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+  .acc button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;background:none;border:0;padding:24px;font:600 18px/1.3 inherit;font-family:inherit;color:var(--ink);text-align:left;cursor:pointer}
+  .acc .pm{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--green);color:var(--green);display:grid;place-items:center;flex:none;transition:transform .2s;font-size:16px}
+  .acc.open .pm{transform:rotate(45deg)}
+  .acc .body{max-height:0;overflow:hidden;transition:max-height .3s;padding:0 24px;line-height:1.6}
+  .acc.open .body{max-height:200px;padding-bottom:22px}
+
+  /* reviews */
+  .reviews{background:var(--bg);padding:64px 0;text-align:center}
+  .reviews h2{font-size:32px;font-weight:800;margin-top:18px}
+  .reviews .avatars{justify-content:center}
+  .cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 24px 8px;margin:0 -24px;text-align:left}
+  .card{flex:0 0 85%;scroll-snap-align:center;background:#fff;border-radius:16px;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .card b{color:#f5b301;letter-spacing:2px}
+  .card p{margin:12px 0;line-height:1.6}
+  .card small{font-weight:700;color:var(--ink)}
+
+  /* why us */
+  .why{padding:64px 0}
+  .why h2{font-size:28px;font-weight:700;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:22px}
+  .why li{list-style:none;display:flex;gap:14px;margin-bottom:18px;line-height:1.55}
+  .why li:before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:2px}
+  .about{padding:0 0 64px}
+  .about h2{font-size:26px;font-weight:700;margin-bottom:18px}
+  .about p{line-height:1.65;margin-bottom:16px}
+
+  /* tips */
+  .tips{background:var(--bg);padding:64px 0}
+  .tips h2{font-size:26px;font-weight:700;margin-bottom:24px}
+  .tip{background:#fff;border-radius:16px;overflow:hidden;margin-bottom:16px}
+  .tip .img{height:150px}
+  .tip div.t{padding:18px 20px;font-weight:700;color:var(--ink);line-height:1.35}
+  .tip span{display:block;font-size:12px;color:var(--green-d);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+
+  /* final CTA — page ends here */
+  .final{padding:48px 0 56px;text-align:center}
+  .final .logo{align-items:center;margin-bottom:28px}
+  .final .box{background:var(--navy);border-radius:18px;padding:44px 28px}
+  .final h2{color:#fff;font-size:26px;font-weight:700}
+
+  /* sticky bottom bar */
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;padding:10px 8px calc(10px + env(safe-area-inset-bottom))}
+  .bar a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:600;color:var(--ink)}
+  .bar .call{background:var(--green);color:var(--ink);border-radius:50%;width:58px;height:58px;justify-content:center;margin-top:-30px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+
+  @media (min-width:900px){
+    .hero h1{font-size:60px}
+    .feature h2{font-size:44px;max-width:780px}
+    .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+    .cards .card{flex-basis:32%}
+    .tips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .bar{display:none}
+    body{padding-bottom:0}
+  }
+</style>
+</head>
+<body>
+
+<button class="promo" id="promoBtn" aria-expanded="false" aria-controls="promoPanel">
+  <span class="plus">+</span> New HVAC System for as little as $99/month
+</button>
+<div class="promo-panel" id="promoPanel">
+  <strong>+ up to 10 year warranty</strong>
+  Offer expires December 31, 2026. Applies to qualifying full A/C and furnace system purchases. Financing available on approved credit; terms vary. Residential customers only. Cannot be combined with other offers. <em>Demo pricing — details to be finalized.</em>
+</div>
+
+<header>
+  <div class="hdr">
+    <a href="#" class="logo" aria-label="Family Heating & Air home">
+      <span class="mark"><span class="star">★</span>Family</span>
+      <span class="tag">Heating • Air • Cooling</span>
+    </a>
+    <button class="zip" onclick="document.getElementById('find').scrollIntoView()">
+      <svg width="18" height="22" viewBox="0 0 24 30"><path fill="#6ca34a" d="M12 0C5.4 0 0 5.3 0 11.9 0 20.8 12 30 12 30s12-9.2 12-18.1C24 5.3 18.6 0 12 0zm0 16.5a4.6 4.6 0 110-9.2 4.6 4.6 0 010 9.2z"/></svg>
+      Enter Zip Code
+    </button>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+  </div>
+  <nav class="menu" id="menu">
+    <a href="#services">Services</a>
+    <a href="#book">Schedule Online</a>
+    <a href="#promoBtn">Special Offers</a>
+    <a href="#find">Service Areas</a>
+    <a href="#why">Why Family</a>
+    <a href="tel:5555550123">Call (555) 555-0123</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1><span class="g">Family</span> Gets<br>The Job Done Right</h1>
+    <div class="avatars"><span>J</span><span>M</span><span>
+      <svg width="30" height="30" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+    </span></div>
+    <div class="stars"><b>★★★★★</b> 4.9 from 500+ local reviews</div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap">
+    <div class="rotator" id="rotator">
+      <div class="on">24/7 Emergency Services</div>
+      <div>Financing Options Available</div>
+      <div>Always On-Time, Guaranteed</div>
+      <div>Same-Day Service &amp; Next-Day Installs</div>
+    </div>
+    <div class="quick">
+      <a href="#book">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#022a5c" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r=".6" fill="#022a5c"/><circle cx="12" cy="14" r=".6" fill="#022a5c"/><circle cx="16" cy="14" r=".6" fill="#022a5c"/><circle cx="8" cy="17.5" r=".6" fill="#022a5c"/><circle cx="12" cy="17.5" r=".6" fill="#022a5c"/></svg>
+        Schedule Online</a>
+      <a href="#promoBtn" onclick="openPromo()">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#022a5c" stroke-width="1.6"><path d="M20 12a8 8 0 01-14 5.3M4 12a8 8 0 0114-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/><path d="M14 9.5c-.4-.6-1.2-1-2-1-1.1 0-2 .6-2 1.5 0 2 4 1 4 3 0 .9-.9 1.5-2 1.5-.9 0-1.6-.4-2-1M12 7.5v1M12 15.5v1"/></svg>
+        Special Offers</a>
+    </div>
+  </div>
+</section>
+
+<section class="feature">
+  <div class="photo" aria-hidden="true">
+    <svg class="van" viewBox="0 0 600 260">
+      <path d="M20 60 Q24 30 60 28 L420 20 Q470 20 500 60 L570 140 Q585 158 585 180 L585 215 Q585 225 575 225 L30 230 Q18 230 18 218 Z" fill="#fff"/>
+      <path d="M430 40 L495 70 L540 135 L430 140 Z" fill="#1b2b40" opacity=".85"/>
+      <path d="M18 180 L585 175 L585 215 Q585 225 575 225 L30 230 Q18 230 18 218Z" fill="#022a5c"/>
+      <path d="M300 28 L380 24 L260 228 L180 229 Z" fill="#6ca34a"/>
+      <text x="50" y="125" font-family="Arial Black,Arial" font-weight="900" font-size="54" fill="#022a5c">FAMILY</text>
+      <text x="54" y="160" font-family="Arial" font-weight="700" font-size="17" fill="#022a5c">HEATING • AIR • COOLING</text>
+      <circle cx="130" cy="232" r="34" fill="#111"/><circle cx="130" cy="232" r="14" fill="#888"/>
+      <circle cx="480" cy="228" r="34" fill="#111"/><circle cx="480" cy="228" r="14" fill="#888"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <h2>For years, we’ve been your neighborhood’s trusted heating, cooling, and indoor air comfort partner</h2>
+    <a href="#book" class="btn">Book Now</a>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <h2>We service all the systems your home relies on 24/7</h2>
+    <div class="svc-grid">
+      <div class="svc">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#022a5c" stroke-width="1.7"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1L19.1 4.9"/></svg></div>
+        <h3>Air Conditioning</h3>
+        <p>Is your AC struggling in the summer heat? Our licensed techs handle fast AC repairs and high-efficiency installs so your family stays cool all season.</p>
+        <a href="#book" class="btn out block">Explore AC Services</a>
+      </div>
+      <div class="svc">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#022a5c" stroke-width="1.7"><path d="M12 22c4 0 7-2.7 7-6.8C19 10 12 2 12 2S5 10 5 15.2C5 19.3 8 22 12 22z"/><path d="M12 22c-1.8 0-3-1.3-3-3 0-2.4 3-5.5 3-5.5s3 3.1 3 5.5c0 1.7-1.2 3-3 3z"/></svg></div>
+        <h3>Heating</h3>
+        <p>Don’t let a failing furnace or heat pump leave your family in the cold. We restore warmth quickly with precise repairs and reliable system upgrades.</p>
+        <a href="#book" class="btn out block">Explore Heating Services</a>
+      </div>
+      <div class="svc">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#022a5c" stroke-width="1.7"><path d="M3 8h10a3 3 0 100-3M3 12h15a3 3 0 110 3M3 16h8a3 3 0 110 3"/></svg></div>
+        <h3>Indoor Air Quality</h3>
+        <p>Breathe easier with air filtration, purification, and humidity control tailored to your home — cutting down dust, allergens, and pollutants.</p>
+        <a href="#book" class="btn out block">Explore Air Quality Solutions</a>
+      </div>
+      <div class="svc">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#022a5c" stroke-width="1.7"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.5 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg></div>
+        <h3>Maintenance Plans</h3>
+        <p>Seasonal tune-ups keep your system efficient and catch small problems early. Members get priority scheduling and discounts on repairs.</p>
+        <a href="#book" class="btn out block">Explore Maintenance Plans</a>
+      </div>
+      <div class="svc">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#022a5c" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Emergency Services</h3>
+        <p>When your heat quits at midnight or your AC fails on the hottest day, we respond fast — with no extra fees for nights, weekends, or holidays.</p>
+      </div>
+      <div class="svc">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#022a5c" stroke-width="1.7"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M10 21v-3h4v3"/></svg></div>
+        <h3>Commercial Services</h3>
+        <p>Keep your business comfortable and running efficiently with professional commercial HVAC installs and routine maintenance.</p>
+        <a href="#book" class="btn out block">Explore Commercial Services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sched" id="book">
+  <div class="wrap">
+    <h2>Schedule your home service now</h2>
+    <p>From emergency AC repairs to seasonal furnace tune-ups, our trained and licensed technicians are ready 24/7 to keep your home comfortable and safe.</p>
+    <a href="tel:5555550123" class="btn block">Book Now</a>
+  </div>
+</section>
+
+<section class="find" id="find">
+  <div class="wrap">
+    <h2>Find a Family pro in your area</h2>
+    <p>Same-day service available across our service area. Enter your ZIP code to find your nearest technicians.</p>
+    <form class="zipform" id="zipform">
+      <input id="zipin" inputmode="numeric" maxlength="5" placeholder="Enter your zip code" aria-label="Zip code">
+      <button aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#022a5c" stroke-width="2.5"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button>
+    </form>
+    <div class="zipmsg" id="zipmsg"></div>
+    <div class="map"><i style="left:30%;top:35%"></i><i style="left:62%;top:55%"></i><i style="left:45%;top:70%"></i></div>
+    <a href="#find" class="link">View All Service Areas</a>
+  </div>
+</section>
+
+<section class="standard">
+  <div class="wrap">
+    <h2>Experience the Family standard today</h2>
+    <div class="acc"><button>Dependable, Local Service<span class="pm">+</span></button><div class="body">We’re your neighbors. Our techs live and work in the communities we serve, so help is never far away.</div></div>
+    <div class="acc"><button>Licensed Technicians<span class="pm">+</span></button><div class="body">Every technician is licensed, background-checked, and trained on the latest heating and cooling equipment.</div></div>
+    <div class="acc"><button>Upfront Pricing<span class="pm">+</span></button><div class="body">You’ll know the price before we start — based on the job, not the clock. No surprises.</div></div>
+    <a href="#why" class="btn out block" style="margin-top:6px">Why Family</a>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <div class="avatars"><span>J</span><span>M</span><span><svg width="30" height="30" viewBox="0 0 48 48"><path fill="#4285F4" d="M44 24c0-1.3-.1-2.4-.4-3.5H24v7h11.3c-.8 3.6-3.9 7.5-11.3 7.5-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20c11 0 20-8 20-20z"/></svg></span></div>
+    <h2>See why homeowners trust <span class="g">Family</span> for their comfort needs</h2>
+    <div class="cards">
+      <div class="card"><b>★★★★★</b><p>“Furnace died on a Sunday night and they had a tech here in under two hours. Friendly, fast, and fair.”</p><small>— Sample Review</small></div>
+      <div class="card"><b>★★★★★</b><p>“They walked me through every option for a new AC without any pressure. Install was clean and on time.”</p><small>— Sample Review</small></div>
+      <div class="card"><b>★★★★★</b><p>“The maintenance plan has already paid for itself. Great people to work with.”</p><small>— Sample Review</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <h2>Years of reliable heating &amp; cooling service</h2>
+    <ul>
+      <li>Flexible scheduling, same-day service, and next-day installations</li>
+      <li>Guaranteed to arrive on time, every time</li>
+      <li>Upfront rates based on the job, not how long it takes</li>
+      <li>Background-checked, uniformed technicians for your safety</li>
+      <li>24/7 emergency availability — nights, weekends, and holidays at no extra cost</li>
+    </ul>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap">
+    <h2>Your trusted local heating and air company</h2>
+    <p>Family Heating &amp; Air started the way the name says — as a family business built on doing honest work for our neighbors. Today we’re proud to keep homes across our community comfortable in every season.</p>
+    <p>Whether you need a quick AC repair, a new furnace, or cleaner indoor air, we treat your home like our own.</p>
+    <p>Need service today? Help from Family Heating &amp; Air is on the way!</p>
+    <a href="#book" class="btn block">Book Now</a>
+  </div>
+</section>
+
+<section class="tips">
+  <div class="wrap">
+    <h2>Explore home comfort tips from the Family experts</h2>
+    <div class="tips-grid">
+      <div class="tip"><div class="img" style="background:linear-gradient(135deg,#8fb2d8,#022a5c)"></div><div class="t"><span>Cooling</span>5 signs your AC needs a repair before summer</div></div>
+      <div class="tip"><div class="img" style="background:linear-gradient(135deg,#f3b27a,#b4472c)"></div><div class="t"><span>Heating</span>How often should you replace your furnace filter?</div></div>
+      <div class="tip"><div class="img" style="background:linear-gradient(135deg,#b9d99f,#5a8c3c)"></div><div class="t"><span>Air Quality</span>Simple ways to reduce allergens in your home</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA: the page intentionally ends at this Book Now button -->
+<section class="final">
+  <div class="wrap">
+    <div class="logo">
+      <span class="mark"><span class="star">★</span>Family</span>
+      <span class="tag">Heating • Air • Cooling</span>
+    </div>
+    <div class="box">
+      <h2>Peace of mind is on the way</h2>
+      <a href="#book" class="btn">Book Now</a>
+    </div>
+  </div>
+</section>
+
+<nav class="bar" aria-label="Quick actions">
+  <a href="#book"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#022a5c" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Schedule</a>
+  <a href="tel:5555550123" class="call" aria-label="Call now"><svg width="26" height="26" viewBox="0 0 24 24" fill="#022a5c"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
+  <a href="#promoBtn" onclick="openPromo()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#022a5c" stroke-width="1.8"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Offers</a>
+</nav>
+
+<script>
+  const promoBtn=document.getElementById('promoBtn'),promoPanel=document.getElementById('promoPanel');
+  function togglePromo(force){const o=force??!promoPanel.classList.contains('open');promoPanel.classList.toggle('open',o);promoBtn.setAttribute('aria-expanded',o)}
+  function openPromo(){togglePromo(true)}
+  promoBtn.onclick=()=>togglePromo();
+
+  const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+  menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+
+  const items=[...document.querySelectorAll('#rotator div')];let r=0;
+  setInterval(()=>{items[r].classList.remove('on');r=(r+1)%items.length;items[r].classList.add('on')},2600);
+
+  document.querySelectorAll('.acc button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
+
+  document.getElementById('zipform').onsubmit=e=>{e.preventDefault();
+    const z=document.getElementById('zipin').value.trim(),m=document.getElementById('zipmsg');
+    m.textContent=/^\d{5}$/.test(z)?`Great news — we service ${z}! Call or book online to schedule.`:'Please enter a valid 5-digit ZIP code.'};
+</script>
+</body>
+</html>
